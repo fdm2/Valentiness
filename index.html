@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tapan 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#f8cdda,#f6a6c1);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Screens */
+.screen{
+    position:absolute;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.hidden{display:none;}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3.8rem;
+    color:#c9184a;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:1.8rem;
+    color:#c9184a;
+    margin-bottom:30px;
+}
+
+/* Buttons row */
+.button-row{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    justify-content:center;
+}
+
+/* Buttons */
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.primary{
+    background:#ff4d6d;
+    color:white;
+}
+
+.secondary{
+    background:white;
+    color:#ff4d6d;
+}
+
+.primary:hover{transform:scale(1.1);}
+
+/* No wrapper */
+.no-wrapper{
+    position:relative;
+}
+
+.no-message{
+    position:absolute;
+    top:-28px;
+    left:50%;
+    transform:translateX(-50%);
+    white-space:nowrap;
+    font-size:14px;
+    color:#c9184a;
+    display:none;
+}
+
+/* MANY FLOATING HEARTS */
+.bg-heart{
+    position:fixed;
+    bottom:-30px;
+    pointer-events:none;
+    animation:floatUp linear infinite;
+    filter:drop-shadow(0 0 6px rgba(255,0,100,0.4));
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) rotate(0deg);
+        opacity:0.8;
+    }
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Heart explosion */
+.explosion-heart{
+    position:fixed;
+    font-size:28px;
+    animation:explode 1s ease forwards;
+}
+
+@keyframes explode{
+    to{
+        transform:translate(var(--x),var(--y)) scale(0);
+        opacity:0;
+    }
+}
+
+/* Final page */
+.final-page{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+}
+
+/* Letter text (no white box) */
+.letter-text{
+    color:#c9184a;
+    font-size:18px;
+    line-height:1.8;
+    max-width:500px;
+    padding:20px;
+}
+
+/* Photo */
+.final-photo{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+/* Bouquet */
+.bouquet{
+    width:150px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="screen">
+    <h1>Tapan 💕</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="button-row">
+        <button class="primary" id="yesBtn">Yes</button>
+
+        <div class="no-wrapper" id="noWrapper">
+            <div class="no-message" id="noMsg">You want to say yes 😉</div>
+            <button class="secondary">No</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="screen hidden">
+    <h1>Forever with me? 💍</h1>
+    <button class="primary" id="foreverBtn">Forever</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="screen hidden">
+    <div class="final-page">
+        <img src="us.jpg" class="final-photo">
+        <div class="letter-text" id="letterText"></div>
+        <img src="flowers.png" class="bouquet">
+    </div>
+</div>
+
+<script>
+const yesBtn=document.getElementById("yesBtn");
+const noWrapper=document.getElementById("noWrapper");
+const noMsg=document.getElementById("noMsg");
+const foreverBtn=document.getElementById("foreverBtn");
+
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const page3=document.getElementById("page3");
+
+/* MANY floating hearts */
+function createBackgroundHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("bg-heart");
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*4+3)+"s";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+    heart.style.opacity=Math.random()*0.8;
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createBackgroundHeart,120);
+
+/* No floats */
+noWrapper.addEventListener("mouseover",()=>{
+    noMsg.style.display="block";
+
+    const maxX=window.innerWidth-120;
+    const maxY=window.innerHeight-60;
+
+    noWrapper.style.position="fixed";
+    noWrapper.style.left=Math.random()*maxX+"px";
+    noWrapper.style.top=Math.random()*maxY+"px";
+});
+
+/* Transitions */
+yesBtn.onclick=()=>{
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+};
+
+foreverBtn.onclick=()=>{
+    page2.classList.add("hidden");
+    explodeHearts();
+    setTimeout(()=>{
+        page3.classList.remove("hidden");
+        typeWriterEffect();
+    },800);
+};
+
+/* Explosion */
+function explodeHearts(){
+    for(let i=0;i<40;i++){
+        const heart=document.createElement("div");
+        heart.classList.add("explosion-heart");
+        heart.innerHTML="💗";
+        heart.style.left=window.innerWidth/2+"px";
+        heart.style.top=window.innerHeight/2+"px";
+        heart.style.setProperty("--x",(Math.random()*800-400)+"px");
+        heart.style.setProperty("--y",(Math.random()*800-400)+"px");
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),1000);
+    }
+}
+
+/* Typewriter */
+const message = `My Love ❤️
+
+Distance may keep us apart this Valentine’s Day, but it could never lessen what I feel for you. I miss you more than words can say, yet I feel your love with me every single day.
+
+No matter the miles, you are my heart, my home, and my forever.
+
+Always yours 💕`;
+
+function typeWriterEffect(){
+    const element=document.getElementById("letterText");
+    let i=0;
+    element.innerHTML="";
+
+    function typing(){
+        if(i<message.length){
+            if(message.charAt(i)==="\n"){
+                element.innerHTML+="<br>";
+            }else{
+                element.innerHTML+=message.charAt(i);
+            }
+            i++;
+            setTimeout(typing,40);
+        }
+    }
+    typing();
+}
+</script>
+
+</body>
+</html>
